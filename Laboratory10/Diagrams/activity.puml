@@ -1,0 +1,31 @@
+@startuml
+title UC6 — Назначить курс преподавателю
+|Декан|
+start
+:Ввести код преподавателя и ID курса;
+|Система (Main / University)|
+:Преобразовать ввод в целые числа;
+if (Ввод корректен?) then (да)
+:findLecturer(ssNo);
+if (Преподаватель найден?) then (да)
+:findCourse(id);
+if (Курс найден?) then (да)
+|Преподаватель (Lecturer)|
+if (Курс уже назначен?) then (нет)
+:teachCourse(c) — добавить курс;
+|Система (Main / University)|
+:Сообщить об успехе;
+stop
+else (да)
+endif
+|Система (Main / University)|
+else (нет)
+endif
+else (нет)
+endif
+else (нет)
+endif
+|Декан|
+:Показать сообщение об ошибке;
+stop
+@enduml

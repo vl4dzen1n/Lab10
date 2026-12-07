@@ -1,0 +1,22 @@
+@startuml
+title UC6 — Назначить курс преподавателю (основной сценарий)
+actor "Декан" as D
+participant ":Main" as M
+participant "u:University" as U
+participant "l:Lecturer" as L
+D -> M : Выбрать 6, ввести ssNo и id
+activate M
+M -> M : assignCourse(u, scanner)
+M -> U : assignCourse(ssNo, id)
+activate U
+U -> U : findLecturer(ssNo)
+U -> U : findCourse(id)
+U -> L : teachCourse(c)
+activate L
+L --> U : void
+deactivate L
+U --> M : void
+deactivate U
+M --> D : Курс успешно назначен
+deactivate M
+@enduml

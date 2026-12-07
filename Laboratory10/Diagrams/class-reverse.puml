@@ -1,0 +1,124 @@
+@startuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+hide empty members
+class AdministrativeEmployee {
+  + AdministrativeEmployee(int, String, String)
+}
+Employee <|-- AdministrativeEmployee
+class Course {
+  - final int id
+  - final String name
+  - final float weeklyDuration
+  + Course(int, String, float)
+  + int getId()
+  + String getName()
+  + float getWeeklyDuration()
+}
+abstract class Employee {
+  - final int ssNo
+  - final String name
+  - final String email
+  # Employee(int, String, String)
+  + int getSsNo()
+  + String getName()
+  + String getEmail()
+}
+class Faculty {
+  - final String name
+  - final Employee dean
+  - final List<Institute> institutes
+  + Faculty(String, Employee, Institute)
+  + void addInstitute(Institute)
+  + String getName()
+  + Employee getDean()
+  + List<Institute> getInstitutes()
+}
+class Institute {
+  - final String name
+  - final String address
+  + Institute(String, String)
+  + String getName()
+  + String getAddress()
+}
+class Lecturer {
+  - final Set<Course> courses
+  + Lecturer(int, String, String, String, Institute, Course)
+  + void teachCourse(Course)
+  + Set<Course> getCourses()
+}
+ResearchAssociate <|-- Lecturer
+class Main {
+  + Main()
+  + static void main(String[])
+  + static University demo()
+  + static void showStructure(University)
+  + static void showEmployees(University)
+  + static void showProjects(University)
+  + static void showCourses(University)
+  + static void assignProject(University, Scanner)
+  + static void assignCourse(University, Scanner)
+  + static void createCourse(University, Scanner)
+}
+class Participation {
+  - final Project project
+  - final int hours
+  + Participation(Project, int)
+  + Project getProject()
+  + int getHours()
+}
+class Project {
+  - final String name
+  - final LocalDate start
+  - final LocalDate end
+  + Project(String, LocalDate, LocalDate)
+  + String getName()
+  + LocalDate getStart()
+  + LocalDate getEnd()
+}
+class ResearchAssociate {
+  - final String fieldOfStudy
+  - final Set<Institute> institutes
+  - final List<Participation> participations
+  + ResearchAssociate(int, String, String, String, Institute)
+  + void attachInstitute(Institute)
+  + void joinProject(Project, int)
+  + String getFieldOfStudy()
+  + Set<Institute> getInstitutes()
+  + List<Participation> getParticipations()
+}
+Employee <|-- ResearchAssociate
+class University {
+  - final List<Faculty> faculties
+  - final Map<Integer, Employee> employees
+  - final Map<Integer, Course> courses
+  - final List<Project> projects
+  + University()
+  + void addFaculty(Faculty)
+  + void addEmployee(Employee)
+  + void addCourse(Course)
+  + void addProject(Project)
+  + ResearchAssociate findResearcher(int)
+  + Project findProject(String)
+  + void assignProject(int, String, int)
+  + Lecturer findLecturer(int)
+  + Course findCourse(int)
+  + void assignCourse(int, int)
+  + int getEmployeeCount()
+  + Collection<Employee> getEmployees()
+  + List<Faculty> getFaculties()
+  + Collection<Course> getCourses()
+  + List<Project> getProjects()
+}
+University "1" *-- "1..*" Faculty : faculties
+Faculty "1" *-- "1..*" Institute : institutes
+University "1" o-- "0..*" Employee : employees
+Faculty "0..1" --- "1" Employee : dean
+Institute "1..*" o-- "0..*" ResearchAssociate : affiliation
+ResearchAssociate "1" *-- "0..*" Participation : participations
+Participation "0..*" --- "1" Project : project
+Lecturer "0..*" --- "1..*" Course : courses
+University "1" o-- "0..*" Course : courses
+University "1" o-- "0..*" Project : projects
+Main ..> University : uses
+@enduml

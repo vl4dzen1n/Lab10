@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "Декан" as D
+actor "Администратор" as A
+actor "Преподаватель" as L
+rectangle "Университетская информационная система" {
+usecase "UC1. Просмотреть структуру университета" as U1
+usecase "UC2. Просмотреть сведения о сотрудниках" as U2
+usecase "UC3. Просмотреть проекты" as U3
+usecase "UC4. Просмотреть учебные курсы" as U4
+usecase "UC5. Назначить сотрудника на проект" as U5
+usecase "UC6. Назначить курс преподавателю" as U6
+usecase "UC7. Добавить учебный курс" as U7
+}
+D -- U1
+D -- U6
+D -- U7
+A -- U2
+A -- U3
+A -- U5
+L -- U4
+@enduml

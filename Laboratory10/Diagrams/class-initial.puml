@@ -1,0 +1,79 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class Employee {
+  - final int ssNo
+  - final String name
+  - final String email
+  # Employee(int ssNo, String name, String email)
+}
+class AdministrativeEmployee {
+  + AdministrativeEmployee(int ssNo, String name, String email)
+}
+class ResearchAssociate {
+  - final String fieldOfStudy
+  - final Set<Institute> institutes
+  - final List<Participation> participations
+  + ResearchAssociate(int ssNo, String name, String email, String fieldOfStudy, Institute institute)
+  + void attachInstitute(Institute institute)
+  + void joinProject(Project project, int hours)
+}
+class Lecturer {
+  - final Set<Course> courses
+  + Lecturer(int ssNo, String name, String email, String fieldOfStudy, Institute institute, Course course)
+  + void teachCourse(Course course)
+}
+class Institute {
+  - final String name
+  - final String address
+  + Institute(String name, String address)
+}
+class Faculty {
+  - final String name
+  - final Employee dean
+  - final List<Institute> institutes
+  + Faculty(String name, Employee dean, Institute institute)
+  + void addInstitute(Institute institute)
+}
+class Project {
+  - final String name
+  - final LocalDate start
+  - final LocalDate end
+  + Project(String name, LocalDate start, LocalDate end)
+}
+class Participation {
+  - final Project project
+  - final int hours
+  + Participation(Project project, int hours)
+}
+class Course {
+  - final int id
+  - final String name
+  - final float weeklyDuration
+  + Course(int id, String name, float weeklyDuration)
+}
+class University {
+  - final List<Faculty> faculties
+  - final Map<Integer, Employee> employees
+  - final Map<Integer, Course> courses
+  - final List<Project> projects
+  + void addFaculty(Faculty faculty)
+  + void addEmployee(Employee employee)
+  + void addCourse(Course course)
+  + void addProject(Project project)
+  + void assignProject(int ssNo, String name, int hours)
+  + void assignCourse(int ssNo, int id)
+}
+Employee <|-- AdministrativeEmployee
+ResearchAssociate <|-- Lecturer
+Employee <|-- ResearchAssociate
+University "1" *-- "1..*" Faculty : faculties
+Faculty "1" *-- "1..*" Institute : institutes
+University "1" o-- "0..*" Employee : employees
+Faculty "0..1" --- "1" Employee : dean
+Institute "1..*" o-- "0..*" ResearchAssociate : affiliation
+ResearchAssociate "1" *-- "0..*" Participation : participations
+Participation "0..*" --- "1" Project : project
+Lecturer "0..*" --- "1..*" Course : courses
+University "1" o-- "0..*" Course : courses
+University "1" o-- "0..*" Project : projects
+@enduml

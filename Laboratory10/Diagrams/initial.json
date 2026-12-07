@@ -1,0 +1,143 @@
+{
+  "Employee": {
+    "declaration": "abstract class Employee",
+    "attributes": [
+      "private final int ssNo",
+      "private final String name",
+      "private final String email"
+    ],
+    "operations": [
+      "protected Employee(int ssNo, String name, String email)",
+      "public int getSsNo()",
+      "public String getName()",
+      "public String getEmail()"
+    ]
+  },
+  "AdministrativeEmployee": {
+    "declaration": "class AdministrativeEmployee extends Employee",
+    "attributes": [],
+    "operations": [
+      "public AdministrativeEmployee(int ssNo, String name, String email)"
+    ]
+  },
+  "ResearchAssociate": {
+    "declaration": "class ResearchAssociate extends Employee",
+    "attributes": [
+      "private final String fieldOfStudy",
+      "private final Set<Institute> institutes",
+      "private final List<Participation> participations"
+    ],
+    "operations": [
+      "public ResearchAssociate(int ssNo, String name, String email, String fieldOfStudy, Institute institute)",
+      "public void attachInstitute(Institute institute)",
+      "public void joinProject(Project project, int hours)",
+      "public String getFieldOfStudy()",
+      "public Set<Institute> getInstitutes()",
+      "public List<Participation> getParticipations()"
+    ]
+  },
+  "Lecturer": {
+    "declaration": "class Lecturer extends ResearchAssociate",
+    "attributes": [
+      "private final Set<Course> courses"
+    ],
+    "operations": [
+      "public Lecturer(int ssNo, String name, String email, String fieldOfStudy, Institute institute, Course course)",
+      "public void teachCourse(Course course)",
+      "public Set<Course> getCourses()"
+    ]
+  },
+  "Institute": {
+    "declaration": "class Institute",
+    "attributes": [
+      "private final String name",
+      "private final String address"
+    ],
+    "operations": [
+      "public Institute(String name, String address)",
+      "public String getName()",
+      "public String getAddress()"
+    ]
+  },
+  "Faculty": {
+    "declaration": "class Faculty",
+    "attributes": [
+      "private final String name",
+      "private final Employee dean",
+      "private final List<Institute> institutes"
+    ],
+    "operations": [
+      "public Faculty(String name, Employee dean, Institute institute)",
+      "public void addInstitute(Institute institute)",
+      "public String getName()",
+      "public Employee getDean()",
+      "public List<Institute> getInstitutes()"
+    ]
+  },
+  "Project": {
+    "declaration": "class Project",
+    "attributes": [
+      "private final String name",
+      "private final LocalDate start",
+      "private final LocalDate end"
+    ],
+    "operations": [
+      "public Project(String name, LocalDate start, LocalDate end)",
+      "public String getName()",
+      "public LocalDate getStart()",
+      "public LocalDate getEnd()"
+    ]
+  },
+  "Participation": {
+    "declaration": "class Participation",
+    "attributes": [
+      "private final Project project",
+      "private final int hours"
+    ],
+    "operations": [
+      "public Participation(Project project, int hours)",
+      "public Project getProject()",
+      "public int getHours()"
+    ]
+  },
+  "Course": {
+    "declaration": "class Course",
+    "attributes": [
+      "private final int id",
+      "private final String name",
+      "private final float weeklyDuration"
+    ],
+    "operations": [
+      "public Course(int id, String name, float weeklyDuration)",
+      "public int getId()",
+      "public String getName()",
+      "public float getWeeklyDuration()"
+    ]
+  },
+  "University": {
+    "declaration": "class University",
+    "attributes": [
+      "private final List<Faculty> faculties",
+      "private final Map<Integer, Employee> employees",
+      "private final Map<Integer, Course> courses",
+      "private final List<Project> projects"
+    ],
+    "operations": [
+      "public void addFaculty(Faculty faculty)",
+      "public void addEmployee(Employee employee)",
+      "public void addCourse(Course course)",
+      "public void addProject(Project project)",
+      "public ResearchAssociate findResearcher(int ssNo)",
+      "public Project findProject(String name)",
+      "public void assignProject(int ssNo, String name, int hours)",
+      "public Lecturer findLecturer(int ssNo)",
+      "public Course findCourse(int id)",
+      "public void assignCourse(int ssNo, int id)",
+      "public int getEmployeeCount()",
+      "public Collection<Employee> getEmployees()",
+      "public List<Faculty> getFaculties()",
+      "public Collection<Course> getCourses()",
+      "public List<Project> getProjects()"
+    ]
+  }
+}
